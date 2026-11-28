@@ -15,6 +15,7 @@ import { LevelPreviewScreen } from './screens/preview/LevelPreviewScreen';
 import { MenuScreenController } from './screens/menu/MenuScreenController';
 import { RoadmapScreen } from './screens/RoadmapScreen';
 import { loadRoadmapProgress, saveRoadmapProgress } from './screens/roadmap-progress';
+import { TriviaMinigame } from './trivia/trivia';
 import { MainGameTutorial, shouldShowMainGameTutorial } from './tutorial/MainGameTutorial';
 
 // The roadmap opens coding lessons and levels. Hangman opens separately from the main menu.
@@ -25,6 +26,7 @@ if (!root) {
 
 const app = new ScreenManager(root);
 const hangman = new HangmanMinigame();
+const trivia = new TriviaMinigame();
 const tutorial = new MainGameTutorial();
 let completedIds = loadRoadmapProgress();
 
@@ -38,13 +40,16 @@ const openHangmanFromMenu = () => {
   hangman.open(sequencingLevel.id, () => showMenu());
 };
 
+const openTriviaFromMenu = () => trivia.open();
+
 // Main Game opens the roadmap with the level-screen tutorial popped up on top of it.
 const startMainGame = () => {
   showRoadmap();
   if (shouldShowMainGameTutorial()) tutorial.open();
 };
 
-const showMenu = () => app.show(new MenuScreenController(startMainGame, openHangmanFromMenu));
+const showMenu = () =>
+  app.show(new MenuScreenController(startMainGame, openHangmanFromMenu, openTriviaFromMenu));
 
 const showRoadmap = () =>
   app.show(
